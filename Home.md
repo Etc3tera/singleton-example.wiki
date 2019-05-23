@@ -474,7 +474,7 @@ public void can_cache_properly()
             }
         ]");
 
-    // Let's our cache run
+    // Let our cache run
     var results = TestablePostCache.Instance.GetAll();
 
     Assert.IsTrue(TestablePostCache.HasLoaded);
