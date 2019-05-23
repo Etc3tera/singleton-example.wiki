@@ -172,13 +172,13 @@ public sealed class LazyThreadSafeSingleton
 
 > เราต้องการสร้าง Cache เพื่อแคชข้อมูลจาก API ภายนอก โดยออบเจกต์ของแคชนี้จะต้องมีอยู่ตัวเดียวในระบบ
 
-จากข้างต้น Singleton ก็เป็นตัวเลือกหนึ่งที่สามารถนำมาใช้งานได้ โดยโครงสร้างของระบบจะเป็นประมาณนี้
+จากข้างต้น Singleton ก็เป็นตัวเลือกหนึ่งที่สามารถนำมาใช้งานได้ ซึ่งในที่นี้เราได้ design ตัวระบบไว้แบบนี้ครับ
 
 ![image](https://drive.google.com/uc?export=view&id=1UL2Ln5RVs6-Y5djjkkqWYLEusorM7b-R)
 
 ส่วนที่เราต้อง implement คือตรงที่แรเงา และในที่นี้เราจะเทสเฉพาะส่วนที่แรเงาด้วยสีน้ำเงิน
 
-เริ่มจากลอจิกของ Cache เราได้ implement ประมาณนี้
+เริ่มจากลอจิกของ Cache เราได้ทำการ implement ประมาณนี้
 
 ```c#
 public sealed class PostCache
@@ -387,7 +387,7 @@ using (var client = new WebClientWrapper())
 }
 ```
 
-เราก็ไม่สามารถ Inject ออบเจกต์ IWebClient ปลอมๆ เข้าไปใส่ตัวแปร client ได้อยู่ดี ดังนั้นเราจึงต้องสร้างอะไรอีกสักตัวหนึ่งเป็นตัวกลางในการผลิตออบเจกต์แบบ IWebClient ซึ่งในที่นี้ผมเลือกทำเป็นในรูปแบบของ Factory Class
+เราก็ไม่สามารถ Inject ออบเจกต์ IWebClient ปลอมๆ เข้าไปใส่ตัวแปร client ได้อยู่ดี ดังนั้นเราจึงต้องสร้างอะไรอีกสักตัวหนึ่งเป็นตัวกลางในการผลิตออบเจกต์แบบ IWebClient ซึ่งในที่นี้เราจะเลือกสร้างออกมาในรูปแบบของ Factory Class
 
 ```c#
 public interface IWebClientFactory
