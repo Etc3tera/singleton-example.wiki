@@ -56,8 +56,8 @@ public sealed class EagerSingleton
 ในการเรียกใช้ก็สามารถทำได้ดังนี้
 
 ```c#
-ActiveSingleton.Add();
-Console.WriteLine(ActiveSingleton.Hora());     // 1
+ActiveSingleton.Instance.Add();
+Console.WriteLine(ActiveSingleton.Instance.Hora());     // 1
 ```
 
 จากข้างต้น องค์ประกอบหลักๆ ของ Singleton จะมี
