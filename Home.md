@@ -23,11 +23,13 @@ Singleton เป็น Design Pattern แบบหนึ่ง ที่มี�
 ในประเภทนี้ตัวออบเจกต์ จะถูกสร้างขึ้นมาทันทีที่ระบบเริ่มต้นทำงาน ดังนี้
 
 ```c#
-public class EagerSingleton
+public sealed class EagerSingleton
 {
+    // Define varieble of Singleton object here
     private int counter = 0;
-    private static EagerSingleton instance = new EagerSingleton();
 
+    // HERE IS IMPORTANCE PART OF SINGLETON
+    private static EagerSingleton instance = new EagerSingleton();
     private EagerSingleton() { }
     public static EagerSingleton Instance
     {
@@ -36,7 +38,9 @@ public class EagerSingleton
             return instance;
         }
     }
+    // ----------
 
+    // Define our public method of Singleton Object below
     public void Add()
     {
         counter++;
@@ -55,6 +59,10 @@ public class EagerSingleton
 ActiveSingleton.Add();
 Console.WriteLine(ActiveSingleton.Hora());     // 1
 ```
+
+จากข้างต้น องค์ประกอบหลักๆ ของ Singleton จะมี
+1. constructor ของคลาสแบบ private เพื่่อไม่ให้สามารถสร้างออบเจกต์จากที่อื่นได้
+2. มีตัวแปร static แบบ private ไว้เก็บออบเจกต์ที่สร้างขึ้น (ในที่นี้คือตัวแปรที่ชื่อ `instance`) และสร้าง Static Getter แบบ public ไว้สำหรับปล่อยออบเจกต์ที่สร้างขึ้นออกมา
 
 ### Lazy Initialization
 
@@ -96,7 +104,7 @@ LazySingleton.Instance.Add();
 Console.WriteLine(LazySingleton.Instance.Hora());     // 1
 ```
 
-ผลลัพท์ที่ได้เหมือนกัน แต่ให้สังเกตว่าการสร้างออบเจกต์จะไม่เกิดขึ้นจนกว่าจะมีการเรียกใช้ static property `Instance` ในคลาส
+จะเห็นว่าส่วนประกอบหลัก และผลลัพท์ที่ได้เหมือนกัน แต่ให้สังเกตว่าการสร้างออบเจกต์จะไม่เกิดขึ้นจนกว่าจะมีการเรียกใช้ static property `Instance` ในคลาส
 
 ซึ่งจะใช้แบบไหนนั้นขึ้นอยู่กับความต้องการของเรา การสร้างแบบ Lazy มีข้อดีตรงที่ตัว Singleton ของเราจะไม่ทำการกินทรัพยากรของระบบจนกว่ามันจะได้ใช้งานจริงๆ ซึ่งในบางสถานการณ์แบบนี้จะดีกว่า แต่ปัญหาของการสร้างแบบนี้คือต้องระวังในกรณีที่ระบบเรามีการทำงานแบบ Multi-thread
 
