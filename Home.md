@@ -501,4 +501,4 @@ public void can_cache_properly()
  - ในกรณีที่ใช้ Lazy Initialization ต้องระวังในเรื่องของ Multi-Thread
  - ไม่ควรใช้ Singleton พร่ำพรื่อโดยไม่จำเป็น ให้พิจารณาว่าแค่ Static Class  สามารถตอบโจทย์เราได้อยู่แล้วหรือเปล่า เช่น ถ้าแค่อยากได้คลาสที่เอาไว้รวบรวมฟังค์ชั่นที่ทำครั้งเดียวจบไม่ได้มีการเก็บ State อะไรไว้ใช้ต่อ เลือกใช้ Static Class จะดีกว่า
 
-สำหรับ โค้ดตัวอย่างแบบสมบูรณ์สามารถดูโหลดได้จาก [Repo](https://github.com/Etc3tera/singleton-example)
+สำหรับ โค้ดตัวอย่างแบบสมบูรณ์สามารถดาวน์โหลดได้จาก [Repo](https://github.com/Etc3tera/singleton-example)
