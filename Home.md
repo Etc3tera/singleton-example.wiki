@@ -142,8 +142,9 @@ if (instance == null) {         // แอบเช็คดูก่อน
 return instance;
 ```
 
-ซึ่งแบบล่างจะดีกว่าแบบบน เพราะสามารถลดการใช้ lock โดยไม่จำเป็นได้ ในขณะที่อันบนบังคับใช้ lock ทุกครั้ง ซึ่งการใช้ lock แต่ละครั้งมี overhead ที่สูงกว่าการใช้ if ครับ
-แพทเทิร์นแบบข้างล่างนี้ชื่อเรียกว่า [Double-Checked Locking](https://en.wikipedia.org/wiki/Double-checked_locking)
+ซึ่งแบบล่างจะดีกว่าแบบบน เพราะสามารถลดการใช้ lock โดยไม่จำเป็นได้ ในขณะที่อันบนบังคับใช้ lock ทุกครั้ง ซึ่งการใช้ lock แต่ละครั้งมี overhead ที่สูงกว่าการใช้ if 
+
+โดยแพทเทิร์นแบบข้างล่างนั้นมีชื่อเรียกว่า [Double-Checked Locking](https://en.wikipedia.org/wiki/Double-checked_locking)
 
 แต่อย่างไรก็ดีใน .NET 4.0 ขึ้นไปนั้นยังมีวิธีที่ง่ายกว่า ด้วยการใช้ Lazy<T> Class ซึ่งเป็นคลาสที่มีการ implement locking pattern ข้างต้นให้ ทำให้ได้โค้ดที่สั้นลง
 
