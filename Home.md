@@ -118,20 +118,34 @@ public static LazySingleton Instance
 ทีนี้ลองสมมติว่า ถ้ามีเธรด(Thread)มากกว่าหนึ่งเธรดเข้ามาใช้งานในระบบแล้วเรียกใช้ `LazySingleton.Instance` พร้อมกัน อะไรจะเกิดขึ้น
 แน่นอนมีโอกาสสูงมากที่โค้ดในบรรทัด `instance = new LazySingleton();` จะถูกเรียกมากกว่าหนึ่งครั้ง ที่เป็นแบบนี้ก็เพราะ new LazySingleton() ทำงานช้า ค่าของตัวแปร instance ที่เธรดแต่ละตัวมองเลยยังคงเป็นค่า null ทำให้ทะลุผ่าน if มาได้พร้อมกันนั่นเอง
 
-วิธีการแก้ปัญหานี้ ก็คือการสร้าง critical section ขึ้นมา ซึ่งใน c# เราทำได้โดยใช้มาโครที่ชื่อว่า lock แบบนี้
+วิธีการแก้ปัญหานี้ ก็คือการสร้าง critical section ขึ้นมา ซึ่งใน C#.NET เราทำได้โดยใช้มาโครที่ชื่อว่า lock เพื่อบังคับให้มีเธรดเพียงหนึ่งเดียวที่เข้าไปเรียกใช้ constructor ดังนี้
 
 ```c#
-lock (lockObject) 
+lock (lockObject)           // begin critical section
 {
-    if (instance == null)
+    if (instance == null) 
         instance = new LazySingleton();
     return instance;
 }
 ```
 
-การทำแบบข้างต้นจะช่วยรับประกันว่าในบล็อกข้างต้นมีเธรดเข้าไปทำงานได้แค่เทรดเดียว ก็จะช่วยให้ Constructor ถูกเรียกครั้งเดียว
+หรือแบบนี้
 
-แต่ใน C# นั้นยังมีวิธีที่ง่ายกว่า ด้วยการใช้ Lazy<T> Class ซึ่งเป็นคลาสที่ช่วยสนับสนุนการสร้างออบเจกต์แบบ Lazy Initialization เลย ซึ่งก็จะทำให้ได้โค้ดใหม่ที่สั้นลง
+```c#
+if (instance == null) {         // แอบเช็คดูก่อน
+    lock (lockObject)           // begin critical section
+    {
+        if (instance == null)                   // เช็คอีกรอบ
+            instance = new LazySingleton();
+    }
+}
+return instance;
+```
+
+ซึ่งแบบล่างจะดีกว่าแบบบน เพราะสามารถลดการใช้ lock โดยไม่จำเป็นได้ ในขณะที่อันบนบังคับใช้ lock ทุกครั้ง ซึ่งการใช้ lock แต่ละครั้งมี overhead ที่สูงกว่าการใช้ if ครับ
+แพทเทิร์นแบบข้างล่างนี้ชื่อเรียกว่า [Double-Checked Locking](https://en.wikipedia.org/wiki/Double-checked_locking)
+
+แต่อย่างไรก็ดีใน .NET 4.0 ขึ้นไปนั้นยังมีวิธีที่ง่ายกว่า ด้วยการใช้ Lazy<T> Class ซึ่งเป็นคลาสที่มีการ implement locking pattern ข้างต้นให้ ทำให้ได้โค้ดที่สั้นลง
 
 ```c#
 public sealed class LazyThreadSafeSingleton
@@ -153,7 +167,7 @@ public sealed class LazyThreadSafeSingleton
 }
 ```
 
-ตัวคลาส Lazy<T> นั้น ในส่วนของคอนสตรัคเตอร์ที่เราเลือกใช้ในที่นี้คือ `public Lazy (Func<T> valueFactory)` ซึ่งรับพารามิเตอร์เป็นฟังค์ชั่นที่คืนค่าออกมาเป็นออบเจกต์ชนิดที่เราต้องการ โดยค่าดีฟอลต์ของคลาส Lazy<T> นั้นจะถูกเซตให้ ThreadSafeMode เป็น True ไว้เสมอ ซึ่งจะล็อกไม่ให้มีเธรดมากกว่าหนึ่งเธรดเข้าไปเรียกใช้ factory function ที่เรากำหนด
+ตัวคลาส Lazy<T> นั้น ในส่วนของคอนสตรัคเตอร์ที่เราเลือกใช้ในที่นี้คือ `public Lazy (Func<T> valueFactory)` ซึ่งรับพารามิเตอร์เป็นฟังค์ชั่นที่คืนค่าออกมาเป็นออบเจกต์ชนิดที่เราต้องการ โดยค่าดีฟอลต์ของคลาส Lazy<T> นั้นจะถูกเซตให้ใช้โหมด [LazyThreadSafetyMode.ExecutionAndPublication](https://docs.microsoft.com/en-us/dotnet/api/system.threading.lazythreadsafetymode?view=netframework-4.8#System_Threading_LazyThreadSafetyMode_ExecutionAndPublication) ซึ่งจะรับประกันว่า factory function จะถูกเรียกใช้แค่เพียงครั้งเดียวเท่านั้น
 
 ## การ Test/Mock 
 
