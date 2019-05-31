@@ -518,4 +518,7 @@ public void can_cache_properly()
  - ในกรณีที่ใช้ Lazy Initialization ต้องระวังในเรื่องของ Multi-Thread
  - ไม่ควรใช้ Singleton พร่ำพรื่อโดยไม่จำเป็น ให้พิจารณาว่าแค่ Static Class  สามารถตอบโจทย์เราได้อยู่แล้วหรือเปล่า เช่น ถ้าแค่อยากได้คลาสที่เอาไว้รวบรวมฟังค์ชั่นที่ทำครั้งเดียวจบไม่ได้มีการเก็บ State อะไรไว้ใช้ต่อ เลือกใช้ Static Class จะดีกว่า
 
+## IoC Container + Singleton = ทางเลือกที่ดีกว่า
+เราสามารถ Implement Singleton ในลักษณะของ Single Instance โดยผ่านตัว IoC Container ได้ ซึ่งจะให้ผลดีกว่ามากในเรื่องของการเขียน Test ซึ่งถ้าโปรเจกต์ที่มีการใช้ IoC Container อยู่แล้วควรทำด้วยวิธีนั้นจะดีกว่า
+
 สำหรับ โค้ดตัวอย่างแบบสมบูรณ์สามารถดาวน์โหลดได้จาก [Repo](https://github.com/Etc3tera/singleton-example)
