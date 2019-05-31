@@ -481,7 +481,6 @@ public void can_cache_properly()
     // Let our cache run
     var results = TestablePostCache.Instance.GetAll();
 
-    Assert.IsTrue(TestablePostCache.HasLoaded);
     Assert.AreEqual(1, results.Count);
     Assert.AreEqual(1, results[0].UserId);
     Assert.AreEqual(2, results[0].Id);
